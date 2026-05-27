@@ -1,0 +1,8 @@
+{
+    "Thread": "Base",
+    "Type": "Stepgen",
+    "Comment": "A - Joint 3 step generator (optional)",
+    "Joint Number": 3,
+    "Step Pin": "GP16",
+    "Direction Pin": "GP17"
+}

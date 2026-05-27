@@ -1,0 +1,50 @@
+# RF1000 HAL file (example) - connects LinuxCNC to the Remora firmware
+
+loadrt [KINS]KINEMATICS
+loadrt [EMCMOT]EMCMOT base_period_nsec=[EMCMOT]BASE_PERIOD servo_period_nsec=[EMCMOT]SERVO_PERIOD num_joints=[KINS]JOINTS
+
+# Load the Remora real-time Ethernet component
+loadrt remora-eth-3.0
+
+# Basic joint mappings (X/Y/Z)
+setp remora.joint.0.scale [JOINT_0]SCALE
+setp remora.joint.0.maxaccel [JOINT_0]STEPGEN_MAXACCEL
+net j0pos-cmd joint.0.motor-pos-cmd => remora.joint.0.pos-cmd
+net j0pos-fb remora.joint.0.pos-fb => joint.0.motor-pos-fb
+net j0enable joint.0.amp-enable-out => remora.joint.0.enable
+
+setp remora.joint.1.scale [JOINT_1]SCALE
+setp remora.joint.1.maxaccel [JOINT_1]STEPGEN_MAXACCEL
+net j1pos-cmd joint.1.motor-pos-cmd => remora.joint.1.pos-cmd
+net j1pos-fb remora.joint.1.pos-fb => joint.1.motor-pos-fb
+net j1enable joint.1.amp-enable-out => remora.joint.1.enable
+
+setp remora.joint.2.scale [JOINT_2]SCALE
+setp remora.joint.2.maxaccel [JOINT_2]STEPGEN_MAXACCEL
+net j2pos-cmd joint.2.motor-pos-cmd => remora.joint.2.pos-cmd
+net j2pos-fb remora.joint.2.pos-fb => joint.2.motor-pos-fb
+net j2enable joint.2.amp-enable-out => remora.joint.2.enable
+
+# -----------------------------
+# Spindle mapping (example)
+# The `SpindlePWM` module placed in the RF1000 JSON uses `SP[i]` = 0.
+# Connect LinuxCNC's spindle speed command to Remora `processVariable[0]`:
+#
+# loadrt spindle
+# addf spindle.update servo-thread
+# net spindle-speed-cmd spindle.0.speed-cmd => remora.processVariable.0
+# net spindle-enable spindle.0.enable => remora.spindle.enable
+#
+# -----------------------------
+# Probe and endstops (example guidance)
+# If the Remora firmware exposes digital inputs as separate HAL pins (or a bitfield), map those
+# to LinuxCNC probe/limit signals. Example (adjust names to your remora component):
+#
+# net x-limit-in remora.inputs.0 => iocontrol.0.limit-x-in
+# net y-limit-in remora.inputs.1 => iocontrol.0.limit-y-in
+# net z-limit-in remora.inputs.2 => iocontrol.0.limit-z-in
+# net probe-in remora.inputs.3 => probe.signal
+#
+# Replace `remora.inputs.N` with the actual pin names exported by your `remora-eth-3.0` component.
+# Use `halcmd show pin` on the LinuxCNC host to list available pins if unsure.
+# -----------------------------
