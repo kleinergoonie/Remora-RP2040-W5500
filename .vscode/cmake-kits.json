@@ -1,0 +1,15 @@
+[
+    {
+        "name": "Pico",
+        "compilers": {
+            "C": "${env:USERPROFILE}/.pico-sdk/toolchain/14_2_Rel1/bin/arm-none-eabi-gcc.exe",
+            "CXX": "${env:USERPROFILE}/.pico-sdk/toolchain/14_2_Rel1/bin/arm-none-eabi-g++.exe"
+        },
+        "environmentVariables": {
+            "PATH": "${env:USERPROFILE}/.pico-sdk/toolchain/14_2_Rel1/bin;${env:PATH}"
+        },
+        "cmakeSettings": {
+            "Python3_EXECUTABLE": "python"
+        }
+    }
+]

@@ -1,0 +1,14 @@
+**/build
+
+# Python virtual environment
+.venv/
+
+# VS Code local user settings
+.vscode/settings.json
+
+# CMake user presets
+CMakeUserPresets.json
+
+# Temp / log files
+*.tmp
+*.log
