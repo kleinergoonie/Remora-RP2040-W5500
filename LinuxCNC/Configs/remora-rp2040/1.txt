@@ -36,16 +36,26 @@
 	"Thread": "Servo",
 	"Type": "Digital Pin",
 		"Comment":			"X_Limit",
-		"Pin":				"GP07",
+		"Pin":				"GP7",
 		"Mode":				"Input",
 		"Data Bit":			0,
 		"Invert":			"False"
 	}	,
+	,
+	{
+	"Thread": "Servo",
+	"Type": "SpindlePWM",
+		"Comment":			"Spindle PWM",
+		"SP[i]":			0,
+		"Pin":				"GP20",
+		"PWM Frequency":	1000,
+		"Invert":			"False"
+	}
 	{
 	"Thread": "Servo",
 	"Type": "Digital Pin",
 		"Comment":			"Y_Limit",
-		"Pin":				"GP06",
+		"Pin":				"GP6",
 		"Mode":				"Input",
 		"Data Bit":			1,
 		"Invert":			"True"
@@ -54,7 +64,7 @@
 	"Thread": "Servo",
 	"Type": "Digital Pin",
 		"Comment":			"Z_Limit",
-		"Pin":				"GP05",
+		"Pin":				"GP5",
 		"Mode":				"Input",
 		"Data Bit":			2,
 		"Invert":			"False"

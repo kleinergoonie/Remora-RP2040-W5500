@@ -53,3 +53,21 @@ loadrt [EMCMOT]EMCMOT base_period_nsec=[EMCMOT]BASE_PERIOD servo_period_nsec=[EM
 	net j2pos-cmd 		joint.2.motor-pos-cmd 	=> remora.joint.2.pos-cmd
 	net j2pos-fb 		remora.joint.2.pos-fb 	=> joint.2.motor-pos-fb
 	net j2enable 		joint.2.amp-enable-out 	=> remora.joint.2.enable
+
+	# -----------------------------
+	# Spindle mapping (example)
+	# The Remora firmware exposes `processVariable[]` values which the `SpindlePWM` module
+	# uses as set-points. To connect LinuxCNC's spindle to Remora, adapt and uncomment
+	# the lines below to match your spindle HAL component names.
+	#
+	# Example (adjust to your system):
+	# loadrt spindle
+	# addf spindle.update servo-thread
+	#
+	# # Map the spindle speed command from LinuxCNC to Remora processVariable index 0
+	# # (the SpindlePWM JSON above uses "SP[i]": 0)
+	# # net spindle-speed-cmd spindle.0.speed-cmd => remora.processVariable.0
+	# # net spindle-enable spindle.0.enable => remora.spindle.enable
+	#
+	# If you use a PID or hardware spindle module, connect its output to Remora accordingly.
+	# -----------------------------
