@@ -471,7 +471,7 @@ void loadModules()
 			{
 				createDigitalPin();
 			}
-        	else if (!strcmp(type,"Spindle PWM"))
+        	else if (!strcmp(type,"SpindlePWM"))
 			{
                 createSpindlePWM();
 			}
@@ -803,10 +803,19 @@ void EthernetTasks()
         if (pack_len)
         {
             p = pbuf_alloc(PBUF_RAW, pack_len, PBUF_POOL);
-            pbuf_take(p, pack, pack_len);
-            free(pack);
 
-            pack = static_cast<uint8_t *>(malloc(ETHERNET_MTU));
+            if (p == NULL)
+            {
+                printf(" pbuf_alloc failed\n");
+                free(pack);
+                pack = static_cast<uint8_t *>(malloc(ETHERNET_MTU));
+            }
+            else
+            {
+                pbuf_take(p, pack, pack_len);
+                free(pack);
+                pack = static_cast<uint8_t *>(malloc(ETHERNET_MTU));
+            }
         }
         else
         {
@@ -870,11 +879,13 @@ void udp_data_callback(void *arg, struct udp_pcb *upcb, struct pbuf *p, const ip
             //if it is a read, need to swap the TX buffer over but the RX buffer needs to remain unchanged.
             //feedback data will now go into the alternate buffer
             while (baseThread->semaphore);
-                baseThread->semaphore = true;
+            __dmb();
+            baseThread->semaphore = true;
             //don't need to wait for the servo thread.
 
             swapTxBuffers(&txPingPongBuffer);
 
+            __dmb();
             baseThread->semaphore = false;            
             
             //txBuffer pointer is now directed at the 'old' data for transmission
@@ -886,12 +897,14 @@ void udp_data_callback(void *arg, struct udp_pcb *upcb, struct pbuf *p, const ip
         {
             //if it is a write, then both the RX and TX buffers need to be changed.
             while (baseThread->semaphore);
-                baseThread->semaphore = true;
+            __dmb();
+            baseThread->semaphore = true;
             //don't need to wait for the servo thread.
             //feedback data will now go into the alternate buffer
             swapTxBuffers(&txPingPongBuffer);
             //frequency command will now come from the new data
             swapRxBuffers(&rxPingPongBuffer);
+            __dmb();
             baseThread->semaphore = false;               
             
             //txBuffer pointer is now directed at the 'old' data for transmission
@@ -903,6 +916,12 @@ void udp_data_callback(void *arg, struct udp_pcb *upcb, struct pbuf *p, const ip
    
 	// allocate pbuf from RAM
 	txBuf = pbuf_alloc(PBUF_TRANSPORT, txlen, PBUF_RAM);
+
+	if (txBuf == NULL)
+	{
+		pbuf_free(p);
+		return;
+	}
 
 	// copy the data into the buffer
 	pbuf_take(txBuf, (char*)&txBuffer->txBuffer, txlen);
